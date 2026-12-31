@@ -1,0 +1,7 @@
+Windows Registry Editor Version 5.00
+
+; Undoes rx580_rebar_on.reg: back to the values the driver installs (RebarControlSupport 1, RebarControlMode 0). Reboot afterwards.
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000]
+"KMD_EnableReBarForLegacyASIC"=-
+"KMD_RebarControlMode"=dword:00000000
+"KMD_RebarControlSupport"=dword:00000001

@@ -1,0 +1,40 @@
+[Defines]
+  INF_VERSION    = 0x00010005
+  BASE_NAME      = BadRamDxe
+  FILE_GUID      = 517C9BF4-F5FF-441E-AA41-555343370151
+  MODULE_TYPE    = DXE_DRIVER
+  VERSION_STRING = 1.0
+  ENTRY_POINT    = BadRamEntry
+
+[Sources]
+  BadRamDxe.c
+  BadRamConfig.h
+  BadRamForm.vfr
+  BadRamStrings.uni
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  DxeServicesLib
+  HiiLib
+  MemoryAllocationLib
+  PrintLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiRuntimeServicesTableLib
+
+[Protocols]
+  gEfiDevicePathProtocolGuid
+
+[Depex]
+  gEfiVariableArchProtocolGuid AND
+  gEfiVariableWriteArchProtocolGuid AND
+  gEfiHiiDatabaseProtocolGuid AND
+  gEfiHiiStringProtocolGuid AND
+  gEfiHiiConfigRoutingProtocolGuid

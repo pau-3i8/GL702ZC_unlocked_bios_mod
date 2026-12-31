@@ -1,0 +1,15 @@
+# Downloads and build tools (setup.sh), and everything build.py writes
+/tools/
+/out/
+__pycache__/
+# BIOS images and chip reads: they hold serial numbers, MACs and Windows keys. Never commit them.
+*.rom
+*.bin
+*.cap
+*.CAP
+*.306
+*.zip
+# Your boot logo: only settings.py is part of the repo
+/logo/*
+!/logo/settings.py
+/lrt

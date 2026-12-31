@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; RX 580: Resizable BAR in Windows (ReBarUEFI wiki, 'unsupported AMD GPUs'). Names checked in amdkmdag.sys 31.0.23013.14001.
+; First set ReBarState to 11 (2 GB) or less: with a 4 GB BAR on a 4 GB card DirectX, Vulkan and OpenGL stop working (wiki).
+; Class subkey 0000 must be the RX 580. Reboot afterwards. Reinstalling the AMD driver deletes it.
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000]
+"KMD_EnableReBarForLegacyASIC"=dword:00000001
+"KMD_RebarControlMode"=dword:00000001
+"KMD_RebarControlSupport"=dword:00000001

@@ -1,0 +1,6 @@
+Windows Registry Editor Version 5.00
+
+; RX 580: turns PCIe DPM off in the AMD driver, the Windows twin of Linux amdgpu.ppfeaturemask without bit 0x4.
+; Class subkey 0000 must be the RX 580 (check DriverDesc there). Reboot afterwards. Reinstalling the AMD driver deletes it.
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000]
+"PP_PcieDpmDisabled"=dword:00000001
