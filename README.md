@@ -10,8 +10,8 @@ bytes, see below), and to work out which parts of your chip need writing.
 
 **Status:** running on the author's GL702ZC since 2026-12-31, written as zones over BIOS 306 (the recommended way,
 below), built with a custom boot logo; the released file differs from that build only in having ASUS's logo and in
-the drivers' debug records (see [Drivers](#drivers)). A whole-chip write of the personalized image has not been done
-on hardware yet. Use it only if you can write your backup back with your programmer.
+the drivers' debug records (see [Drivers](#drivers)). Use a whole-chip write only if you can write your backup back
+with your programmer.
 
 ## Contents
 
@@ -191,7 +191,8 @@ flashrom -p <programmer> -r readback.bin && python3 -I verify.py read1.bin readb
    says; ReBarState matters for Windows and for cards Linux does not resize.
 
 **Bad RAM Pages** (Adv. AMI, enabled by default): enter each defective range as page numbers (address >> 12) from your
-memory test. The status line shows how many pages were reserved at this boot.
+memory test. The status line shows how many pages were reserved at this boot. It's a useful feature for keeping a faulty
+RAM stick in service, especially with today's (2026-2027) RAM prices.
 
 **What the author also sets** on this laptop, for stability (not needed by the mod):
 
@@ -199,8 +200,6 @@ memory test. The status line shows how many pages were reserved at this boot.
 - AMD CBS > Zen Common Options > **Power Supply Idle Control = Typical Current Idle**, and Adv. AMI > CPU
   Configuration > **C6 Mode = Disabled**: the usual cure for Zen 1 freezes at idle (on Linux,
   `processor.max_cstate=1 idle=nomwait` does the same).
-- AMD CBS > UMC Common Options > DDR4 Common Options > DRAM Timing Configuration > I Accept > **Overclock =
-  Enabled**, then Memory Clock Speed, to run RAM faster than Auto, which probably holds dual-rank modules to DDR4-2400.
 
 ### Checking it works
 
